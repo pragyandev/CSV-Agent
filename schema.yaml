@@ -1,0 +1,142 @@
+tables:
+
+  hcp_dim:
+    description: "Master list of doctors (HCPs), containing their names, specialties, tiers, and assigned territories. Use this table for filtering doctors based on attributes like specialty, tier, or geography."
+    path: "data/hcp_dim.csv"
+    columns:
+      - name: hcp_id
+        type: integer
+      - name: full_name
+        type: string
+      - name: specialty
+        type: string
+      - name: tier
+        type: string
+      - name: territory_id
+        type: integer
+
+  account_dim:
+    description: "Master list of healthcare accounts (hospitals/clinics) with name, type, location, and territory. Use this to analyze or filter data at the account or facility level."
+    path: "data/account_dim.csv"
+    columns:
+      - name: account_id
+        type: integer
+      - name: name
+        type: string
+      - name: account_type
+        type: string
+      - name: address
+        type: string
+      - name: territory_id
+        type: integer
+
+  territory_dim:
+    description: "Territory hierarchy data showing how regions, zones, and areas are structured. Useful for hierarchical territory rollups and regional analysis."
+    path: "data/territory_dim.csv"
+    columns:
+      - name: territory_id
+        type: integer
+      - name: name
+        type: string
+      - name: geo_type
+        type: string
+      - name: parent_territory_id
+        type: integer
+
+  fact_rx:
+    description: "Prescription data logging TRx and NRx counts per doctor per date. Use this table to analyze prescribing trends, volume, and brand activity."
+    path: "data/fact_rx.csv"
+    columns:
+      - name: hcp_id
+        type: integer
+      - name: date_id
+        type: integer
+      - name: brand_code
+        type: string
+      - name: trx_cnt
+        type: integer
+      - name: nrx_cnt
+        type: integer
+
+  fact_rep_activity:
+    description: "Logs of rep-to-HCP or rep-to-account visits, showing activity type, status, and timing. Use this table to study rep engagement or field force performance."
+    path: "data/fact_rep_activity.csv"
+    columns:
+      - name: activity_id
+        type: integer
+      - name: rep_id
+        type: integer
+      - name: hcp_id
+        type: integer
+      - name: account_id
+        type: integer
+      - name: date_id
+        type: integer
+      - name: activity_type
+        type: string
+      - name: status
+        type: string
+      - name: time_of_day
+        type: string
+      - name: duration_min
+        type: integer
+
+  fact_payor_mix:
+    description: "Payor mix data showing the distribution of insurance types for an account on a given date. Useful for understanding patient coverage patterns and market access."
+    path: "data/fact_payor_mix.csv"
+    columns:
+      - name: account_id
+        type: integer
+      - name: date_id
+        type: integer
+      - name: payor_type
+        type: string
+      - name: pct_of_volume
+        type: number
+
+  fact_ln_metrics:
+    description: "Hospital or account-level metrics recorded quarterly, such as in-patient counts and estimated market share. Use it for institutional performance analysis."
+    path: "data/fact_ln_metrics.csv"
+    columns:
+      - name: entity_type
+        type: string
+      - name: entity_id
+        type: integer
+      - name: quarter_id
+        type: string
+      - name: in_patient_cnt
+        type: integer
+      - name: est_market_share
+        type: number
+
+  date_dim:
+    description: "Calendar table mapping date IDs to actual dates and attributes such as year, month, week, and day of week. Essential for time-based aggregations and filtering."
+    path: "data/date_dim.csv"
+    columns:
+      - name: date_id
+        type: integer
+      - name: calendar_date
+        type: string
+      - name: year
+        type: integer
+      - name: quarter
+        type: string
+      - name: month
+        type: integer
+      - name: week_num
+        type: integer
+      - name: day_of_week
+        type: string
+
+  rep_dim:
+    description: "Master list of sales representatives, including their names and assigned regions. Use this table for rep-level reporting or mapping rep activity."
+    path: "data/rep_dim.csv"
+    columns:
+      - name: rep_id
+        type: integer
+      - name: first_name
+        type: string
+      - name: last_name
+        type: string
+      - name: region
+        type: string

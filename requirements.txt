@@ -1,0 +1,4 @@
+openai
+pandasai
+gradio
+python-dotenv
